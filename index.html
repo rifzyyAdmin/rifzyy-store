@@ -270,6 +270,15 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 @keyframes rifzyy-online-blink{0%,100%{opacity:1;box-shadow:0 0 8px #22c55e}50%{opacity:.25;box-shadow:0 0 1px #22c55e}}
 .detail-hero{max-height:none!important;width:100%;object-fit:contain!important;background:#05030a!important;border-color:#6b21a8!important}
 </style>
+
+<style id="rifzyy-product-groups-neon">
+.product-group-title{grid-column:1/-1;margin:18px 0 2px;padding:10px 13px;border-left:3px solid #c084fc;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#7e22ce33,transparent);color:#e9d5ff;font-size:14px;letter-spacing:2px;text-shadow:0 0 12px #a855f7;}
+.product{border:1px solid #a855f7!important;box-shadow:0 0 0 1px #a855f733,0 0 16px #9333ea33,inset 0 0 18px #7e22ce12!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+.product:hover{border-color:#e9d5ff!important;box-shadow:0 0 0 1px #c084fc88,0 0 24px #a855f777!important;transform:translateY(-3px)}
+.product-art-image{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
+.detail-hero{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;content-visibility:auto}
+@media(prefers-reduced-motion:reduce){.product,.product:hover{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body>
 <div class="intro" id="intro">
@@ -325,10 +334,13 @@ function renderProducts(){
  document.getElementById('productCount').textContent=products.length;
  const q=document.getElementById('search').value.toLowerCase();
  const list=products.filter(p=>(category==='all'||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
- document.getElementById('products').innerHTML=list.map(p=>{
+ const ordered=[...list].sort((a,b)=>((a.desc||'').includes('WEBMODE')?0:1)-((b.desc||'').includes('WEBMODE')?0:1));
+ document.getElementById('products').innerHTML=ordered.map((p,i)=>{
+   const mode=(p.desc||'').includes('WEBMODE')?'WEBMODE':'APKMOD';
+   const previous=i?((ordered[i-1].desc||'').includes('WEBMODE')?'WEBMODE':'APKMOD'):'';
    const platforms=(p.tag||'').split('•').map(x=>x.trim()).filter(Boolean);
    const chips=platforms.includes('NO ROOT')?platforms:[...platforms,'NO ROOT'];
-   return `<article class="product" role="button" tabindex="0" aria-label="Lihat detail ${p.name}" onclick="details('${p.name}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();details('${p.name}')}">
+   return `${mode!==previous?`<h3 class="product-group-title">${mode}</h3>`:'' }<article class="product" role="button" tabindex="0" aria-label="Lihat detail ${p.name}" onclick="details('${p.name}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();details('${p.name}')}">
      <div class="art ${p.artStyle==='blue'?'blue-art':''}">${p.image?`<img class="product-art-image" src="${p.image}" alt="${p.name}" loading="lazy">`:`<span class="art-title">${p.art}</span>`}</div>
      <div class="product-body">
        <div class="product-meta"><div class="platform-tags">${chips.map(x=>`<span class="platform-chip">${x}</span>`).join('')}</div><span class="status ${p.status==='Habis'?'out':(p.status==='Maintenance'?'maintenance':'in')}"><i></i>${p.status}</span></div>
