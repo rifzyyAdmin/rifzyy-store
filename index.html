@@ -416,7 +416,7 @@ function details(name){
   const p=products.find(x=>x.name===name); if(!p)return;
   const rows=p.tiers&&p.tiers.length?'<h4 class="detail-section-title">PILIH DURASI & HARGA</h4><div class="tier-grid">'+p.tiers.map(t=>`<button class="tier-card detail-tier" ${p.status!=='Online'?'disabled':''} onclick="orderProduct('${p.name}','${t[0]}','${t[1]}')"><span class="tier-duration">${t[0]}</span><b class="tier-price">Rp ${formatRupiah(t[1])}</b><span class="tier-cta">${p.status==='Online'?'PILIH PAKET ↗':'MAINTENANCE'}</span></button>`).join('')+'</div>':'<p class="detail-price">Harga: <b>'+p.price+'</b></p>';
   const featureHtml=p.features&&p.features.length?'<h4 class="detail-section-title">FITUR PRODUK</h4><div class="detail-feature-grid pato-feature-grid theme-'+(p.featureTheme||'default')+'">'+p.features.map(f=>'<div class="detail-feature">'+f+'</div>').join('')+'</div>':(p.name==='LEGEND WIRE'?'<p class="tier-note">Detail fitur belum tersedia.</p>':'');
-  const hero=p.preview?`<img class="detail-hero" src="${p.preview}" alt="Preview fitur ${p.name}" onerror="this.style.display='none'">`:'';
+  const hero=p.preview?`<img class="detail-hero ${p.name==='WOLF CHEAT'?'wolf-detail-hero':''}" src="${p.preview}" alt="Preview fitur ${p.name}" onerror="this.style.display='none'">`:'';
   show(name,`${hero}<div class="detail-meta"><span class="detail-status ${p.status==='Habis'?'out':'in'}">● ${p.status}</span><span>NO ROOT</span><span>${p.tag.replaceAll('•',' · ')}</span></div><p>${p.desc}</p>${featureHtml}${rows}<p class="tier-note">${p.status==='Online'?'Pilih paket durasi di atas untuk melanjutkan pesanan melalui WhatsApp.':'Produk sedang habis dan belum dapat dipesan.'}</p>${p.status==='Online'&&!p.tiers?`<a class="primary" href="${WA}?text=${encodeURIComponent('Halo RIFZYY STORE! Saya mau order:\n\nProduk: '+name+'\nHarga: '+p.price+'\nDurasi: Permanent\n\nMohon info cara pembayaran dan proses selanjutnya.')}" target="_blank" rel="noopener">BUY</a>`:''}`)
 }
 function orderProduct(name,duration,price){
@@ -508,4 +508,4 @@ window.addEventListener('load',()=>{const intro=document.getElementById('intro')
 .notify-stock:hover{border-color:#facc15;color:#facc15;background:#facc1510}
 .actions button:disabled{background:#34283e!important;border-color:#594b63!important;color:#a99eae!important;cursor:not-allowed}
 @media(max-width:520px){.maintenance-gear{width:58px;height:58px;font-size:30px}.maintenance-overlay{font-size:10px}}
-</style></body></html>
+</style><style id="wolf-detail-landscape">.wolf-detail-hero{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:contain;object-position:center;background:#050914;border-radius:14px}</style></body></html>
