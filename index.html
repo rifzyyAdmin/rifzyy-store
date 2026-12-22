@@ -400,7 +400,8 @@ function renderProducts(){
        <div class="product-meta"><div class="platform-tags">${chips.map(x=>`<span class="platform-chip">${x}</span>`).join('')}</div><span class="status ${p.status==='Habis'?'out':(p.status==='Maintenance'?'maintenance':'in')}"><i></i>${p.status}</span></div>
        ${p.gameLabel?`<div class="game-label">${p.gameLabel}</div>`:''}
        <h3>${p.name}</h3><div class="desc">${p.desc}</div>
-       <div class="price">${p.price} <span>/ mulai</span></div>
+       <div class="price">${p.price}${p.status==='Online'?' <span>/ mulai</span>':''}</div>
+       <div class="actions"><button onclick="details('${p.name}')">DETAIL / FITUR</button><button class="buy" ${p.status!=='Online'?'disabled title="Produk sedang maintenance"':''} onclick="buy('${p.name}')">BUY</button></div>
      </div></article>`;
  }).join('');
  document.getElementById('empty').style.display=list.length?'none':'block';
@@ -496,4 +497,5 @@ window.addEventListener('load',()=>{const intro=document.getElementById('intro')
  addEventListener('pagehide',stop);addEventListener('pageshow',()=>{if(enabled)start();});
 })();
 </script>
+<style id="rifzyy-intro-logo-frame-fit-final">.intro-mark{width:150px!important;height:150px!important;min-width:150px!important;min-height:150px!important;max-width:150px!important;max-height:150px!important;padding:5px!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:20px!important;display:flex!important;align-items:center!important;justify-content:center!important}.intro-mark img{width:140px!important;height:140px!important;max-width:140px!important;max-height:140px!important;object-fit:contain!important;border-radius:12px!important;display:block!important}@media(max-width:420px){.intro-mark{width:138px!important;height:138px!important;min-width:138px!important;min-height:138px!important;max-width:138px!important;max-height:138px!important}.intro-mark img{width:130px!important;height:130px!important;max-width:130px!important;max-height:130px!important}}</style>
 </body></html>
