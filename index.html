@@ -415,24 +415,17 @@ function details(name){
   const rows=p.tiers&&p.tiers.length?'<h4 class="detail-section-title">PILIHAN DURASI & HARGA</h4><div class="tier-grid">'+p.tiers.map(t=>`<div class="tier-card detail-tier"><span class="tier-duration">${t[0]}</span><b class="tier-price">Rp ${formatRupiah(t[1])}</b><span class="tier-cta">${p.status==='Online'?'PAKET TERSEDIA':'STOK HABIS'}</span></div>`).join('')+'</div>':'<p class="detail-price">Harga: <b>'+p.price+'</b></p>';
   const featureHtml=p.features&&p.features.length?'<h4 class="detail-section-title">FITUR PRODUK</h4><div class="detail-feature-grid pato-feature-grid theme-'+(p.featureTheme||'default')+'">'+p.features.map(f=>'<div class="detail-feature">'+f+'</div>').join('')+'</div>':(p.name==='LEGEND WIRE'?'<p class="tier-note">Detail fitur belum tersedia.</p>':'');
   const hero=p.preview?`<img class="detail-hero" src="${p.preview}" alt="Preview fitur ${p.name}" onerror="this.style.display='none'">`:'';
-  show(name,`${hero}<div class="detail-meta"><span class="detail-status ${p.status==='Habis'?'out':'in'}">● ${p.status}</span><span>NO ROOT</span><span>${p.tag.replaceAll('•',' · ')}</span></div><p>${p.desc}</p>${featureHtml}${rows}<p class="tier-note">${p.status==='Online'?'Tekan BUY pada kartu produk untuk memilih durasi dan lanjut pesan.':'Produk sedang habis dan belum dapat dipesan.'}</p><a class="primary" href="${WA}?text=${encodeURIComponent('Halo RIFZYY STORE, saya ingin detail '+name)}" target="_blank" rel="noopener">TANYA DETAIL VIA WHATSAPP</a>`)
+  show(name,`${hero}<div class="detail-meta"><span class="detail-status ${p.status==='Habis'?'out':'in'}">● ${p.status}</span><span>NO ROOT</span><span>${p.tag.replaceAll('•',' · ')}</span></div><p>${p.desc}</p>${featureHtml}${rows}<p class="tier-note">${p.status==='Online'?'Pilih paket durasi di atas untuk melanjutkan pesanan melalui WhatsApp.':'Produk sedang habis dan belum dapat dipesan.'}</p><a class="primary" href="${WA}?text=${encodeURIComponent('Halo RIFZYY STORE, saya ingin detail '+name)}" target="_blank" rel="noopener">TANYA DETAIL VIA WHATSAPP</a>`)
 }
 function orderProduct(name,duration,price){
   const message = `Halo RIFZYY STORE! Saya mau order:\n\nProduk: ${name}\nDurasi: ${duration}\nHarga: Rp ${formatRupiah(price)}\n\nMohon info cara pembayaran dan proses selanjutnya.`;
   window.open(`${WA}?text=${encodeURIComponent(message)}`,'_blank');
 }
 function buy(name){
-  // Musik mulai saat tombol BUY ditekan (interaksi pengguna), bukan saat halaman dibuka.
   if (window.startRifzyyBuyMusic) window.startRifzyyBuyMusic();
   const p=products.find(x=>x.name===name);
   if(!p || p.status!=='Online')return;
-  if(!p.tiers){
-    const message=`Halo RIFZYY STORE! Saya mau order:\n\nProduk: ${p.name}\nHarga: ${p.price}\n\nMohon info cara pembayaran dan proses selanjutnya.`;
-    window.open(`${WA}?text=${encodeURIComponent(message)}`,'_blank');
-    return;
-  }
-  const choices=p.tiers.map(t=>`<button class="tier-card" onclick="orderProduct('${p.name}','${t[0]}','${t[1]}')"><span class="tier-duration">${t[0]}</span><b class="tier-price">Rp ${formatRupiah(t[1])}</b><span class="tier-cta">PILIH PAKET ↗</span></button>`).join('');
-  show('PILIH DURASI — '+p.name,`<p>Pilih durasi dan harga yang kamu inginkan. Detail pesanan akan otomatis dikirim ke WhatsApp admin.</p><div class="tier-grid">${choices}</div><p class="tier-note">Pilih salah satu kartu untuk melanjutkan pemesanan.</p>`);
+  details(name);
 }
 function downloadInfo(name){show('DOWNLOAD / INFO',`<p>Informasi file, panduan, dan ketersediaan produk <b>${name}</b> dapat ditanyakan melalui admin atau saluran resmi.</p><a class="primary" href="${CHANNEL}" target="_blank">BUKA SALURAN WHATSAPP</a>`)}
 renderProducts();
