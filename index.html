@@ -317,7 +317,8 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 .blue-art,.blue-art:before,.blue-art:after{border-color:transparent!important;box-shadow:none!important;background:radial-gradient(circle at 50% 40%,#7633a9 0,#28123d 42%,#120b1b 80%)!important;text-shadow:0 4px 20px #000!important}
 @media(max-width:520px){.reseller-top-banner{gap:9px;padding:13px 11px}.reseller-top-icon{font-size:24px}.reseller-top-copy small{font-size:9px}.reseller-top-action{padding:9px 8px;font-size:9px}.welcome-card{padding:25px 18px 19px}}
 </style>
-<style>.intro-mark img{width:150px;height:150px;max-width:none;max-height:none;object-fit:contain;border-radius:18px;display:block}.reseller-top-image{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:16px}.reseller-top-banner{display:block;overflow:hidden;border-radius:16px;line-height:0}</style>\n<style id="rifzyy-intro-logo-frame-fit">.intro-mark{width:min(190px,54vw)!important;height:118px!important;min-height:0!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:18px!important;display:flex!important;align-items:center!important;justify-content:center!important}.intro-mark img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:0!important;display:block!important}</style>
+<style>.intro-mark img{width:150px;height:150px;max-width:none;max-height:none;object-fit:contain;border-radius:18px;display:block}.reseller-top-image{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:16px}.reseller-top-banner{display:block;overflow:hidden;border-radius:16px;line-height:0}</style>
+<style id="rifzyy-intro-logo-frame-fit">.intro-mark{width:min(190px,54vw)!important;height:118px!important;min-height:0!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:18px!important;display:flex!important;align-items:center!important;justify-content:center!important}.intro-mark img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:0!important;display:block!important}</style>
 </head>
 <body>
 <div class="intro" id="intro">
@@ -484,7 +485,8 @@ window.addEventListener('load',()=>{const intro=document.getElementById('intro')
    }
    ctx.shadowBlur=0;raf=requestAnimationFrame(draw);
  }
- function start(){enabled=true;if(!raf&&!reduced){last=0;raf=requestAnimationFrame(draw);}}\n window.startRifzyySnow=start;
+ function start(){enabled=true;if(!raf&&!reduced){last=0;raf=requestAnimationFrame(draw);}}
+ window.startRifzyySnow=start;
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
  resize();addEventListener('resize',resize,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(enabled)start();});
