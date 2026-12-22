@@ -393,7 +393,7 @@ function renderProducts(){
    const previous=i?((ordered[i-1].desc||'').includes('WEBMODE')?'WEBMODE':'APKMOD'):'';
    const platforms=(p.tag||'').split('•').map(x=>x.trim()).filter(Boolean);
    const chips=platforms.includes('NO ROOT')?platforms:[...platforms,'NO ROOT'];
-   return `${mode!==previous?`<h3 class="product-group-title">${mode}</h3>`:'' }<article class="product" role="button" tabindex="0" aria-label="Lihat detail ${p.name}" onclick="details('${p.name}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();details('${p.name}')}">
+   return `${mode!==previous?`<h3 class="product-group-title">${mode}</h3>`:'' }<article class="product">
      <div class="art ${p.artStyle==='blue'?'blue-art':''}">${p.image?`<img class="product-art-image" src="${p.image}" alt="${p.name}" loading="lazy">`:`<span class="art-title">${p.art}</span>`}</div>
      <div class="product-body">
        <div class="product-meta"><div class="platform-tags">${chips.map(x=>`<span class="platform-chip">${x}</span>`).join('')}</div><span class="status ${p.status==='Habis'?'out':(p.status==='Maintenance'?'maintenance':'in')}"><i></i>${p.status}</span></div>
