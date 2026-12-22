@@ -317,11 +317,11 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 .blue-art,.blue-art:before,.blue-art:after{border-color:transparent!important;box-shadow:none!important;background:radial-gradient(circle at 50% 40%,#7633a9 0,#28123d 42%,#120b1b 80%)!important;text-shadow:0 4px 20px #000!important}
 @media(max-width:520px){.reseller-top-banner{gap:9px;padding:13px 11px}.reseller-top-icon{font-size:24px}.reseller-top-copy small{font-size:9px}.reseller-top-action{padding:9px 8px;font-size:9px}.welcome-card{padding:25px 18px 19px}}
 </style>
-</head>
+<style>.intro-mark img{width:100%;height:100%;object-fit:contain;border-radius:inherit;display:block}.reseller-top-image{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:16px}.reseller-top-banner{display:block;overflow:hidden;border-radius:16px;line-height:0}</style>\n</head>
 <body>
 <div class="intro" id="intro">
   <div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div>
-  <div class="intro-mark"><span>RIFZYY</span><b>XITT</b></div>
+  <div class="intro-mark"><img src="assets/rifzyy-xitt.png" alt="RIFZYY XITT"></div>
   <div class="intro-brand">RIFZYY <span>STORE</span></div>
   <div class="intro-sub">PREMIUM DIGITAL STORE</div>
   <div class="intro-loader"><i></i></div>
@@ -346,7 +346,7 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 </div></header>
 <main>
 <div class="wrap reseller-top-wrap"><a class="reseller-top-banner" href="https://wa.me/6287811597955?text=Halo%20RIFZYY%20STORE%2C%20saya%20tertarik%20bergabung%20menjadi%20reseller.%20Mohon%20info%20pendaftaran%20dan%20benefitnya." target="_blank" rel="noopener">
-  <span class="reseller-top-icon">♛</span><span class="reseller-top-copy"><b>GABUNG RESELLER RIFZYY</b><small>Mulai jualan produk digital & raih keuntungan sendiri</small></span><span class="reseller-top-action">JOIN RESELLER ↗</span>
+  <img class="reseller-top-image" src="assets/reseller-banner.png" alt="Gabung Reseller RIFZYY">
 </a></div>
 <div class="wrap hero" id="home">
 <div><div class="eyebrow"><span class="dot"></span> DIGITAL STORE • RIFZYY OFFICIAL</div>
@@ -490,7 +490,7 @@ window.addEventListener('load',()=>{const intro=document.getElementById('intro')
    }
    ctx.shadowBlur=0;raf=requestAnimationFrame(draw);
  }
- function start(){enabled=true;if(!raf&&!reduced){last=0;raf=requestAnimationFrame(draw);}}
+ function start(){enabled=true;if(!raf&&!reduced){last=0;raf=requestAnimationFrame(draw);}}\n window.startRifzyySnow=start;
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
  resize();addEventListener('resize',resize,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(enabled)start();});
