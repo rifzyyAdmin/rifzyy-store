@@ -298,7 +298,7 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 @keyframes rifzyyWordPop{from{opacity:0;transform:scale(.25) rotate(-18deg);filter:blur(10px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 @keyframes rifzyyWordGlow{0%,100%{filter:drop-shadow(0 0 10px #a855f7)}50%{filter:drop-shadow(0 0 26px #ec4899)}}
 /* Welcome popup inspired by the supplied reference video */
-.welcome-gate{position:fixed;inset:0;z-index:1001;display:none;place-items:center;padding:18px;background:#05020dcc;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.welcome-gate{position:fixed;inset:0;z-index:1001;display:none;place-items:center;padding:18px;background:rgba(8,4,18,.30);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%)}
 .welcome-gate.show{display:grid;animation:welcomeFade .45s ease both}
 .welcome-card{position:relative;width:min(440px,100%);padding:28px 24px 22px;text-align:center;border:1px solid #a855f7;border-radius:22px;background:linear-gradient(145deg,#1c0b30f5,#090611f8);box-shadow:0 0 0 1px #ec489955,0 0 45px #8b5cf688,0 24px 90px #000;overflow:hidden}
 .welcome-card:before{content:"";position:absolute;inset:7px;border:1px solid #c084fc55;border-radius:16px;pointer-events:none}
