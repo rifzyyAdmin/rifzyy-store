@@ -535,17 +535,41 @@ window.addEventListener('load',()=>{const intro=document.getElementById('intro')
   pointer-events:none;user-select:none
 }
 </style>
+<style id="rifzyy-copy-protection">
+/* Batasi seleksi/drag teks dan gambar pada halaman; input tetap bisa diedit. */
+html,body,body *:not(input):not(textarea):not([contenteditable="true"]){
+  -webkit-user-select:none!important;user-select:none!important;
+  -webkit-touch-callout:none!important
+}
+img, .art, .rifzyy-image-guard{
+  -webkit-user-drag:none!important;user-drag:none!important
+}
+input,textarea,[contenteditable="true"]{
+  -webkit-user-select:text!important;user-select:text!important
+}
+</style>
 <script id="rifzyy-image-protection-script">
 (()=>{
- const protectedImage='img.product-art-image, img.detail-hero';
+ const editable='input, textarea, [contenteditable="true"]';
  document.addEventListener('contextmenu',e=>{
-   if(e.target.closest(protectedImage+', .rifzyy-image-guard'))e.preventDefault();
+   if(!e.target.closest(editable))e.preventDefault();
  },true);
  document.addEventListener('dragstart',e=>{
-   if(e.target.matches(protectedImage)||e.target.closest('.rifzyy-image-guard'))e.preventDefault();
+   if(!e.target.closest(editable))e.preventDefault();
  },true);
  document.addEventListener('selectstart',e=>{
-   if(e.target.closest('.art, .rifzyy-image-guard'))e.preventDefault();
+   if(!e.target.closest(editable))e.preventDefault();
+ },true);
+ document.addEventListener('copy',e=>{
+   if(!e.target.closest(editable))e.preventDefault();
+ },true);
+ document.addEventListener('cut',e=>{
+   if(!e.target.closest(editable))e.preventDefault();
+ },true);
+ document.addEventListener('keydown',e=>{
+   if(e.target.closest(editable))return;
+   const k=(e.key||'').toLowerCase();
+   if((e.ctrlKey||e.metaKey)&&['c','x','s','u','p','a'].includes(k))e.preventDefault();
  },true);
 })();
 </script>
