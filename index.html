@@ -67,6 +67,11 @@ footer{border-top:1px solid #ffffff15;padding:35px 0 90px;color:var(--muted);fon
 
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:52px}.products{grid-template-columns:repeat(2,1fr)}.links{display:none}.menu{display:block}.links.open{display:flex;position:absolute;top:71px;left:0;right:0;padding:20px;background:#0b0712;flex-direction:column;gap:18px}.benefits,.reviews{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.products{grid-template-columns:1fr 1fr;gap:9px}.art{height:120px;font-size:21px}.product-body{padding:11px}.product h3{font-size:15px}.desc{font-size:11px}.actions{flex-direction:column}.actions button{width:100%}.section-head{align-items:start;flex-direction:column}.benefits,.reviews{grid-template-columns:1fr}.reseller{align-items:start;flex-direction:column}.hero-stat{font-size:35px}h1{letter-spacing:-1.7px}}
+
+/* Kunci halaman belakang selama welcome popup terbuka */
+body.welcome-scroll-locked{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+.welcome-gate{overscroll-behavior:contain;touch-action:none}
+.welcome-card{touch-action:auto}
 </style>
 
 <style id="rifzyy-duration-card-theme">
@@ -436,8 +441,36 @@ function buy(name){
 }
 function downloadInfo(name){show('DOWNLOAD / INFO',`<p>Informasi file, panduan, dan ketersediaan produk <b>${name}</b> dapat ditanyakan melalui admin atau saluran resmi.</p><a class="primary" href="${CHANNEL}" target="_blank">BUKA SALURAN WHATSAPP</a>`)}
 renderProducts();
-function showWelcome(){const gate=document.getElementById('welcomeGate');if(gate){gate.classList.add('show');gate.setAttribute('aria-hidden','false');}}
-function dismissWelcome(){const gate=document.getElementById('welcomeGate');if(gate){gate.classList.remove('show');gate.setAttribute('aria-hidden','true');}if(window.startRifzyySnow)window.startRifzyySnow();}
+let welcomeScrollY=0;
+function showWelcome(){
+ const gate=document.getElementById('welcomeGate');
+ if(gate){
+  welcomeScrollY=window.scrollY||window.pageYOffset||0;
+  document.body.classList.add('welcome-scroll-locked');
+  document.body.style.position='fixed';
+  document.body.style.top=(-welcomeScrollY)+'px';
+  document.body.style.left='0';
+  document.body.style.right='0';
+  document.body.style.width='100%';
+  gate.classList.add('show');
+  gate.setAttribute('aria-hidden','false');
+ }
+}
+function dismissWelcome(){
+ const gate=document.getElementById('welcomeGate');
+ if(gate){
+  gate.classList.remove('show');
+  gate.setAttribute('aria-hidden','true');
+  document.body.classList.remove('welcome-scroll-locked');
+  document.body.style.position='';
+  document.body.style.top='';
+  document.body.style.left='';
+  document.body.style.right='';
+  document.body.style.width='';
+  window.scrollTo(0,welcomeScrollY);
+ }
+ if(window.startRifzyySnow)window.startRifzyySnow();
+}
 window.addEventListener('load',()=>{const intro=document.getElementById('intro');const finish=()=>{if(intro)intro.remove();showWelcome();};if(intro){intro.addEventListener('click',finish,{once:true});setTimeout(finish,4200);}else showWelcome();});
 </script>
 
