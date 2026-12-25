@@ -336,18 +336,34 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 <style id="rifzyy-intro-logo-frame-fit">.intro-mark{width:min(190px,54vw)!important;height:118px!important;min-height:0!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:18px!important;display:flex!important;align-items:center!important;justify-content:center!important}.intro-mark img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:0!important;display:block!important}</style>
 
 <style id="rifzyy-product-logo-frame-match">
-/* Logo kartu produk memenuhi area bingkai, bukan mengecil di tengah. */
-.product .art{overflow:hidden!important;position:relative!important}
+/* Logo kartu: utuh, proporsional, tanpa crop atau pembesaran paksa. */
+.product .art{
+  position:relative!important;
+  aspect-ratio:1/1!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
 .product .art .product-art-image{
-  position:absolute!important;inset:0!important;
-  display:block!important;width:100%!important;height:100%!important;
-  max-width:none!important;max-height:none!important;
-  padding:0!important;margin:0!important;
-  object-fit:cover!important;object-position:center!important;
-  background:transparent!important;transform:scale(1.015);
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  padding:3px!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:transparent!important;
+  transform:none!important;
 }
 .product .art.maintenance-art .product-art-image{
   filter:grayscale(1) brightness(.42)!important;
+}
+@media(max-width:520px){
+  .product .art{aspect-ratio:1/1!important}
+  .product .art .product-art-image{padding:2px!important}
 }
 </style>
 
