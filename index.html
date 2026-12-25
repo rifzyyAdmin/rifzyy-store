@@ -413,7 +413,7 @@ function renderProducts(){
    if(tag.split('•').map(x=>x.trim()).includes('ROOT')&&!tag.includes('NO ROOT'))return 'ROOT';
    return 'NO ROOT';
  };
- const groupOrder=['ROOT','NO ROOT','WEBMODE','PROXY','CERTIFICATE'];
+ const groupOrder=['WEBMODE','ROOT','NO ROOT','PROXY','CERTIFICATE'];
  const ordered=groupOrder.flatMap(g=>list.filter(p=>groupOf(p)===g));
  let previousGroup='';
  document.getElementById('products').innerHTML=ordered.map((p,i)=>{
