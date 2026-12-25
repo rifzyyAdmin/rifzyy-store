@@ -405,13 +405,23 @@ function renderProducts(){
  document.getElementById('productCount').textContent=products.length;
  const q=document.getElementById('search').value.toLowerCase();
  const list=products.filter(p=>(category==='all'||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
- const ordered=[...list].sort((a,b)=>((a.desc||'').includes('WEBMODE')?0:1)-((b.desc||'').includes('WEBMODE')?0:1));
+ const groupOf=p=>{
+   const tag=(p.tag||'').toUpperCase(), name=(p.name||'').toUpperCase(), desc=(p.desc||'').toUpperCase();
+   if(tag.includes('CERTIFICATE')||name.includes('CERTIFICATE')||p.cat==='Certificate')return 'CERTIFICATE';
+   if(name.includes('PROXY')||tag.includes('PROXY'))return 'PROXY';
+   if(tag.includes('WEBMODE')||desc.includes('WEBMODE'))return 'WEBMODE';
+   if(tag.split('•').map(x=>x.trim()).includes('ROOT')&&!tag.includes('NO ROOT'))return 'ROOT';
+   return 'NO ROOT';
+ };
+ const groupOrder=['ROOT','NO ROOT','WEBMODE','PROXY','CERTIFICATE'];
+ const ordered=groupOrder.flatMap(g=>list.filter(p=>groupOf(p)===g));
+ let previousGroup='';
  document.getElementById('products').innerHTML=ordered.map((p,i)=>{
-   const mode=(p.desc||'').includes('WEBMODE')?'WEBMODE':'APKMOD';
-   const previous=i?((ordered[i-1].desc||'').includes('WEBMODE')?'WEBMODE':'APKMOD'):'';
+   const group=groupOf(p);
    const platforms=(p.tag||'').split('•').map(x=>x.trim()).filter(Boolean);
    const chips=(platforms.includes('ROOT')||platforms.includes('WEBMODE')||platforms.includes('CERTIFICATE')||platforms.includes('INFO MENYUSUL')||platforms.length===1&&platforms[0]==='iOS')?platforms:(platforms.includes('NO ROOT')?platforms:[...platforms,'NO ROOT']);
-   return `${mode!==previous?`<h3 class="product-group-title">${mode}</h3>`:'' }<article class="product">
+   const heading=group!==previousGroup?`<h3 class="product-group-title">${group}</h3>`:''; previousGroup=group;
+   return `${heading}<article class="product">
      <div class="art ${p.artStyle==='blue'?'blue-art':''} ${p.status==='Maintenance'?'maintenance-art':''}">${p.image?`<img class="product-art-image" src="${p.image}" alt="${p.name}" loading="lazy">`:`<span class="art-title">${p.art}</span>`}${p.status==='Maintenance'?'<div class="maintenance-shade"></div><div class="maintenance-overlay"><div class="maintenance-gear">⚙<span>50%</span></div><b>UNDER MAINTENANCE</b></div>':''}</div>
      <div class="product-body">
        <div class="product-meta"><div class="platform-tags">${chips.map(x=>`<span class="platform-chip">${x}</span>`).join('')}</div><span class="status ${p.status==='Habis'?'out':(p.status==='Maintenance'?'maintenance':'in')}"><i></i>${p.status}</span></div>
