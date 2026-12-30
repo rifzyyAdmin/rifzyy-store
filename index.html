@@ -455,14 +455,16 @@ function renderProducts(){
  const list=products.filter(p=>(category==='all'||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
  const groupOf=p=>{
    const tag=(p.tag||'').toUpperCase(), name=(p.name||'').toUpperCase(), desc=(p.desc||'').toUpperCase();
+   const platforms=tag.split('•').map(x=>x.trim());
    if(tag.includes('CERTIFICATE')||name.includes('CERTIFICATE')||p.cat==='Certificate')return 'CERTIFICATE';
    if(name.includes('PROXY')||tag.includes('PROXY'))return 'PROXY';
    if(tag.includes('WEBMODE')||desc.includes('WEBMODE'))return 'WEBMODE';
-   if(tag.split('•').map(x=>x.trim()).includes('ROOT')&&!tag.includes('NO ROOT'))return 'ROOT';
+   if(platforms.includes('IOS')&&!platforms.includes('ANDROID')&&!platforms.includes('ROOT'))return 'FREE FIRE IOS';
+   if(platforms.includes('ROOT')&&!tag.includes('NO ROOT'))return 'ROOT';
    if(tag.includes('INFO MENYUSUL'))return 'INFO MENYUSUL';
    return 'NO ROOT';
  };
- const groupOrder=['WEBMODE','ROOT','NO ROOT','PROXY','CERTIFICATE','INFO MENYUSUL'];
+ const groupOrder=['WEBMODE','FREE FIRE IOS','ROOT','NO ROOT','PROXY','CERTIFICATE','INFO MENYUSUL'];
  const ordered=groupOrder.flatMap(g=>list.filter(p=>groupOf(p)===g));
  let previousGroup='';
  document.getElementById('products').innerHTML=ordered.map((p,i)=>{
