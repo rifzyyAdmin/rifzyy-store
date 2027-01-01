@@ -412,33 +412,64 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 </div></header>
 <main>
 <div class="wrap reseller-top-wrap">
-  <div class="reseller-banner-slider" id="resellerBannerSlider">
-    <a class="reseller-top-banner reseller-slide is-active" href="#produk" aria-label="Lihat promo diskon 10%">
-      <img class="reseller-top-image" src="assets/banner-diskon-10%25.png" alt="Promo diskon 10% RIFZYY XITT">
-    </a>
-    <a class="reseller-top-banner reseller-slide" href="https://wa.me/6285122758129?text=Halo%20RIFZYY%20STORE%2C%20saya%20tertarik%20bergabung%20menjadi%20reseller.%20Mohon%20info%20pendaftaran%20dan%20benefitnya." target="_blank" rel="noopener" aria-label="Gabung reseller RIFZYY">
-      <img class="reseller-top-image" src="assets/reseller-banner.png" alt="Gabung Reseller RIFZYY">
-    </a>
+  <div class="reseller-banner-slider" id="resellerBannerSlider" aria-label="Banner RIFZYY XITT">
+    <div class="reseller-banner-track">
+      <a class="reseller-top-banner reseller-slide" href="#produk" aria-label="Lihat promo diskon 10%">
+        <img class="reseller-top-image" src="assets/banner-diskon-10%25.png" alt="Promo diskon 10% RIFZYY XITT">
+      </a>
+      <a class="reseller-top-banner reseller-slide" href="https://wa.me/6285122758129?text=Halo%20RIFZYY%20STORE%2C%20saya%20tertarik%20bergabung%20menjadi%20reseller.%20Mohon%20info%20pendaftaran%20dan%20benefitnya." target="_blank" rel="noopener" aria-label="Gabung reseller RIFZYY">
+        <img class="reseller-top-image" src="assets/reseller-banner.png" alt="Gabung Reseller RIFZYY">
+      </a>
+    </div>
+    <div class="reseller-banner-dots" aria-label="Pilih banner">
+      <button type="button" class="reseller-banner-dot active" aria-label="Banner 1" aria-current="true"></button>
+      <button type="button" class="reseller-banner-dot" aria-label="Banner 2" aria-current="false"></button>
+    </div>
   </div>
 </div>
 <style id="rifzyy-banner-carousel-style">
-.reseller-banner-slider{position:relative;width:100%;height:auto;overflow:hidden;border-radius:16px}
-.reseller-banner-slider .reseller-slide{display:none;width:100%;padding:0;border:0;border-radius:16px;background:transparent;box-shadow:none;line-height:0}
-.reseller-banner-slider .reseller-slide.is-active{display:block}
+.reseller-banner-slider{position:relative;width:100%;overflow:hidden;border-radius:16px;touch-action:pan-y}
+.reseller-banner-track{display:flex;width:100%;align-items:flex-start;transition:transform .55s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.reseller-banner-slider .reseller-slide{display:block;flex:0 0 100%;width:100%;min-width:100%;padding:0;border:0;border-radius:16px;background:transparent;box-shadow:none;line-height:0;overflow:hidden}
 .reseller-banner-slider .reseller-top-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:16px}
+.reseller-banner-dots{display:flex;justify-content:center;align-items:center;gap:8px;padding:11px 0 2px}
+.reseller-banner-dot{width:7px;height:7px;min-width:7px;padding:0;border:0;border-radius:99px;background:#80638f;opacity:.65;transition:width .25s ease,background .25s ease,opacity .25s ease;cursor:pointer}
+.reseller-banner-dot.active{width:23px;background:#d68cff;opacity:1;box-shadow:0 0 10px #c084fc99}
+@media(prefers-reduced-motion:reduce){.reseller-banner-track,.reseller-banner-dot{transition:none}}
 </style>
 <script id="rifzyy-banner-carousel-script">
 (function(){
   const slider=document.getElementById('resellerBannerSlider');
   if(!slider)return;
+  const track=slider.querySelector('.reseller-banner-track');
   const slides=Array.from(slider.querySelectorAll('.reseller-slide'));
-  if(slides.length<2)return;
-  let current=0;
-  window.setInterval(function(){
-    slides[current].classList.remove('is-active');
-    current=(current+1)%slides.length;
-    slides[current].classList.add('is-active');
-  },5000);
+  const dots=Array.from(slider.querySelectorAll('.reseller-banner-dot'));
+  if(!track||slides.length<2)return;
+  let current=0,startX=0,deltaX=0,timer=null;
+  function show(index){
+    current=(index+slides.length)%slides.length;
+    track.style.transform='translate3d(-'+(current*100)+'%,0,0)';
+    dots.forEach((dot,i)=>{
+      const active=i===current;
+      dot.classList.toggle('active',active);
+      dot.setAttribute('aria-current',active?'true':'false');
+    });
+  }
+  function restart(){
+    window.clearInterval(timer);
+    timer=window.setInterval(()=>show(current+1),3000);
+  }
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart();}));
+  slider.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;deltaX=0;},{passive:true});
+  slider.addEventListener('touchmove',e=>{deltaX=e.changedTouches[0].clientX-startX;},{passive:true});
+  slider.addEventListener('touchend',()=>{
+    if(Math.abs(deltaX)>40){show(current+(deltaX<0?1:-1));restart();}
+    deltaX=0;
+  },{passive:true});
+  slider.addEventListener('mouseenter',()=>window.clearInterval(timer));
+  slider.addEventListener('mouseleave',restart);
+  show(0);
+  restart();
 })();
 </script>
 <div class="wrap hero" id="home">
