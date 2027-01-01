@@ -423,6 +423,16 @@ body{background-color:#090611!important;color:#f8f4ff!important}
       <button type="button" class="reseller-banner-dot active" aria-label="Banner 1" aria-current="true"></button>
       
     </div>
+    <div class="promo-countdown" id="rifzyyPromoCountdown" aria-live="polite">
+      <span class="promo-countdown-label">⚡ PROMO DISKON 20% BERAKHIR DALAM</span>
+      <div class="promo-countdown-time">
+        <span><b id="promoHours">00</b><small>JAM</small></span>
+        <i>:</i>
+        <span><b id="promoMinutes">00</b><small>MENIT</small></span>
+        <i>:</i>
+        <span><b id="promoSeconds">00</b><small>DETIK</small></span>
+      </div>
+    </div>
   </div>
 </div>
 <style id="rifzyy-banner-carousel-style">
@@ -435,6 +445,16 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 .reseller-banner-dot.active{width:23px;background:#d68cff;opacity:1;box-shadow:0 0 10px #c084fc99}
 @media(prefers-reduced-motion:reduce){.reseller-banner-track,.reseller-banner-dot{transition:none}}
 .reseller-detail-banner{display:block;margin:0 0 18px}
+.promo-countdown{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0 3px;padding:11px 14px;border:1px solid #a855f766;border-radius:13px;background:linear-gradient(100deg,#170d2b,#100b1c 55%,#21103a);box-shadow:0 0 18px #9333ea18}
+.promo-countdown-label{font-size:10px;font-weight:900;letter-spacing:1px;color:#e9c7ff;text-align:center}
+.promo-countdown-time{display:flex;align-items:center;gap:7px}
+.promo-countdown-time span{display:flex;align-items:center;gap:4px}
+.promo-countdown-time b{min-width:25px;color:#fff;font-size:18px;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 12px #c084fc88}
+.promo-countdown-time small{font-size:8px;font-weight:800;color:#bba5d2}
+.promo-countdown-time i{font-style:normal;color:#c084fc;font-weight:900}
+.promo-countdown.ended{border-color:#ffffff22;background:#15121a;box-shadow:none}
+.promo-countdown.ended .promo-countdown-label{color:#aaa}
+@media(max-width:520px){.promo-countdown{gap:8px;padding:10px 8px}.promo-countdown-label{font-size:9px}.promo-countdown-time b{font-size:17px}}
 </style>
 <script id="rifzyy-banner-carousel-script">
 (function(){
@@ -508,6 +528,25 @@ let category='all';
 document.getElementById('allProductCount').textContent=products.length;
 const RIFZYY_PROMO_END = new Date('2027-01-02T06:00:00+07:00').getTime();
 function isRifzyyPromoActive(){return Date.now()<RIFZYY_PROMO_END;}
+function updateRifzyyPromoCountdown(){
+ const box=document.getElementById('rifzyyPromoCountdown');
+ if(!box)return;
+ const remaining=RIFZYY_PROMO_END-Date.now();
+ if(remaining<=0){
+  box.classList.add('ended');
+  box.innerHTML='<span class="promo-countdown-label">PROMO DISKON 20% TELAH BERAKHIR • HARGA KEMBALI NORMAL</span>';
+  return;
+ }
+ const total=Math.floor(remaining/1000);
+ const hours=Math.floor(total/3600);
+ const minutes=Math.floor((total%3600)/60);
+ const seconds=total%60;
+ document.getElementById('promoHours').textContent=String(hours).padStart(2,'0');
+ document.getElementById('promoMinutes').textContent=String(minutes).padStart(2,'0');
+ document.getElementById('promoSeconds').textContent=String(seconds).padStart(2,'0');
+}
+updateRifzyyPromoCountdown();
+setInterval(updateRifzyyPromoCountdown,1000);
 function rifzyyPromoPrice(value){return isRifzyyPromoActive()?Math.round(Number(value)*0.8):Number(value);}
 function rifzyyProductPrice(p){
   if(p.tiers&&p.tiers.length)return 'Mulai Rp '+formatRupiah(rifzyyPromoPrice(p.tiers[0][1]));
