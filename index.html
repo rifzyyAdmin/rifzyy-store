@@ -382,8 +382,30 @@ body{background-color:#090611!important;color:#f8f4ff!important}
   transform:none!important;
 }
 </style>
+<style id="rifzyy-offline-mode">
+body.rifzyy-site-offline{overflow:hidden!important;background:#080610!important}
+body.rifzyy-site-offline> :not(#rifzyyOfflineScreen){display:none!important}
+#rifzyyOfflineScreen{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;min-height:100dvh;padding:24px;background:radial-gradient(ellipse at 50% 35%,#28103f 0%,#100a1c 45%,#050408 100%);color:#fff;font-family:inherit;text-align:center}
+#rifzyyOfflineScreen .offline-card{width:min(440px,100%);padding:34px 22px;border:1px solid #b66aff66;border-radius:24px;background:linear-gradient(150deg,#170d25ed,#09070fee);box-shadow:0 0 45px #a855f733,0 20px 70px #0009}
+#rifzyyOfflineScreen .offline-logo{width:86px;height:86px;object-fit:contain;margin:0 auto 18px;filter:drop-shadow(0 0 18px #b66aff77)}
+#rifzyyOfflineScreen .offline-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#c99bff;margin-bottom:13px}
+#rifzyyOfflineScreen .offline-title{font-size:clamp(20px,5vw,27px);font-weight:950;letter-spacing:.7px;line-height:1.2}
+#rifzyyOfflineScreen p{margin:14px 0 20px;color:#c5b9d1;font-size:13px;line-height:1.7}
+#rifzyyOfflineScreen .offline-status{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #a855f755;border-radius:99px;background:#a855f71a;color:#e4c8ff;font-size:10px;font-weight:900;letter-spacing:1px}
+#rifzyyOfflineScreen .offline-status i{width:7px;height:7px;border-radius:50%;background:#c084fc;box-shadow:0 0 10px #c084fc;animation:rifzyyOfflinePulse 1.2s infinite alternate}
+@keyframes rifzyyOfflinePulse{to{opacity:.35;transform:scale(.75)}}
+</style>
 </head>
-<body>
+<body class="rifzyy-site-offline">
+<div id="rifzyyOfflineScreen" role="status" aria-live="polite">
+  <div class="offline-card">
+    <img src="assets/rifzyy-xitt.png" alt="RIFZYY XITT" class="offline-logo">
+    <div class="offline-kicker">RIFZYY XITT • OFFICIAL STORE</div>
+    <div class="offline-title">WEBSITE TEMPORARILY OFFLINE</div>
+    <p>Website sedang dalam pemeliharaan dan pembaruan sistem.<br>Silakan kembali beberapa saat lagi.</p>
+    <div class="offline-status"><i></i> SYSTEM MAINTENANCE</div>
+  </div>
+</div>
 <div class="intro" id="intro">
   <div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div>
   <div class="intro-mark"><img src="assets/rifzyy-xitt.png" alt="RIFZYY XITT"></div>
