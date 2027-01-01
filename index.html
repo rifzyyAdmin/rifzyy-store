@@ -431,7 +431,8 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 .reseller-banner-slider{position:relative;width:100%;overflow:hidden;border-radius:16px;touch-action:pan-y}
 .reseller-banner-track{display:flex;width:100%;align-items:flex-start;transition:transform .55s cubic-bezier(.22,.75,.25,1);will-change:transform}
 .reseller-banner-slider .reseller-slide{display:block;flex:0 0 100%;width:100%;min-width:100%;padding:0;border:0;border-radius:16px;background:transparent;box-shadow:none;line-height:0;overflow:hidden}
-.reseller-banner-slider .reseller-top-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:16px}
+.reseller-banner-slider .reseller-top-image{display:block;width:100%;height:clamp(125px,27vw,205px);max-height:205px;object-fit:contain;object-position:center;border-radius:16px}
+@media(max-width:520px){.reseller-banner-slider .reseller-top-image{height:clamp(105px,34vw,145px);max-height:145px}}
 .reseller-banner-dots{display:flex;justify-content:center;align-items:center;gap:8px;padding:11px 0 2px}
 .reseller-banner-dot{width:7px;height:7px;min-width:7px;padding:0;border:0;border-radius:99px;background:#80638f;opacity:.65;transition:width .25s ease,background .25s ease,opacity .25s ease;cursor:pointer}
 .reseller-banner-dot.active{width:23px;background:#d68cff;opacity:1;box-shadow:0 0 10px #c084fc99}
