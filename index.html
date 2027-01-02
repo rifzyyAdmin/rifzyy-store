@@ -1416,3 +1416,76 @@ input,textarea,[contenteditable="true"]{
   #intro .intro-brand-clean{font-size:clamp(22px,6.5vw,30px)!important;letter-spacing:1px!important}
 }
 </style>
+
+
+<style id="celynn-intro-layout-repair">
+/* Softer charcoal-black, with visible violet/pink atmosphere */
+#intro{
+ background-color:#100b16!important;
+ background-image:radial-gradient(ellipse at 50% 44%,rgba(112,35,135,.30) 0%,rgba(65,20,83,.18) 28%,transparent 62%),radial-gradient(ellipse at 50% 70%,rgba(236,72,153,.08),transparent 58%),linear-gradient(145deg,#100b16 0%,#17101e 48%,#0c0811 100%)!important;
+ background-size:100% 100%!important;
+}
+/* Restore the long tilted rectangular neon frames around the character */
+#intro:before,#intro:after{
+ content:""!important;
+ position:absolute!important;
+ left:50%!important;top:43%!important;
+ width:min(76vw,390px)!important;height:min(31vw,150px)!important;
+ max-width:none!important;max-height:none!important;
+ border:1.5px solid rgba(190,115,255,.72)!important;
+ border-radius:18px!important;
+ background:linear-gradient(100deg,transparent,rgba(168,85,247,.07),rgba(236,72,153,.06),transparent)!important;
+ box-shadow:0 0 13px rgba(168,85,247,.30),inset 0 0 14px rgba(168,85,247,.09)!important;
+ transform:translate(-50%,-50%) rotate(-19deg)!important;
+ opacity:.9!important;
+ pointer-events:none!important;
+ animation:celynnFrameFloat 6s ease-in-out infinite alternate!important;
+}
+#intro:after{
+ width:min(84vw,440px)!important;height:min(37vw,180px)!important;
+ border-color:rgba(244,114,182,.60)!important;
+ border-style:solid!important;
+ transform:translate(-50%,-50%) rotate(19deg)!important;
+ animation:celynnFrameFloatReverse 7s ease-in-out infinite alternate!important;
+ box-shadow:0 0 17px rgba(236,72,153,.24),inset 0 0 16px rgba(236,72,153,.07)!important;
+}
+@keyframes celynnFrameFloat{from{margin-left:-5px;opacity:.62}to{margin-left:5px;opacity:1}}
+@keyframes celynnFrameFloatReverse{from{margin-left:5px;opacity:.58}to{margin-left:-5px;opacity:.92}}
+#intro .intro-mark{z-index:2!important}
+#intro .intro-brand-clean{
+ position:relative!important;z-index:5!important;
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ color:#fff!important;margin-top:22px!important;
+ min-height:38px!important;
+}
+#intro .intro-brand-clean span:not(.word-gap){
+ display:inline-block!important;visibility:visible!important;
+ opacity:0!important;
+ animation:celynnVisibleLetters .72s cubic-bezier(.16,1,.3,1) forwards!important;
+}
+#intro .intro-brand-clean span:nth-child(1){animation-delay:.35s!important}
+#intro .intro-brand-clean span:nth-child(2){animation-delay:.62s!important}
+#intro .intro-brand-clean span:nth-child(3){animation-delay:.89s!important}
+#intro .intro-brand-clean span:nth-child(4){animation-delay:1.16s!important}
+#intro .intro-brand-clean span:nth-child(5){animation-delay:1.43s!important}
+#intro .intro-brand-clean span:nth-child(6){animation-delay:1.70s!important}
+#intro .intro-brand-clean span:nth-child(8){animation-delay:2.15s!important}
+#intro .intro-brand-clean span:nth-child(9){animation-delay:2.42s!important}
+#intro .intro-brand-clean span:nth-child(10){animation-delay:2.69s!important}
+#intro .intro-brand-clean span:nth-child(11){animation-delay:2.96s!important}
+#intro .intro-brand-clean span:nth-child(-n+6){
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 0 8px rgba(255,255,255,.42)!important;
+}
+#intro .intro-brand-clean span:nth-last-child(-n+4):not(.word-gap){
+ color:#ff168b!important;-webkit-text-fill-color:#ff168b!important;
+ background:none!important;
+ text-shadow:0 0 5px #ff4da6,0 0 12px #ff168b,0 0 24px #ff168b,0 0 40px rgba(255,0,128,.75)!important;
+}
+@keyframes celynnVisibleLetters{
+ 0%{opacity:0;transform:translateY(17px) scale(.84);filter:blur(5px)}
+ 70%{opacity:1;transform:translateY(-2px) scale(1.05);filter:blur(0)}
+ 100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+#intro .intro-sub,#intro .intro-loader,#intro .intro-loading{position:relative!important;z-index:5!important}
+</style>
