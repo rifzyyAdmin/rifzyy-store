@@ -756,22 +756,40 @@ window.addEventListener('load',()=>{const intro=document.getElementById('intro')
 (()=>{
  const canvas=document.getElementById('rifzyySnow'); if(!canvas) return;
  const ctx=canvas.getContext('2d',{alpha:true}); if(!ctx) return;
- let w=0,h=0,flakes=[],raf=0,last=0,enabled=false;
+ let w=0,h=0,petals=[],raf=0,last=0,enabled=false;
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  function resize(){
    const dpr=Math.min(window.devicePixelRatio||1,2); w=innerWidth;h=innerHeight;
    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
    canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-   const count=Math.min(105,Math.max(38,Math.round(w*h/11500)));
-   flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.4,v:.55+Math.random()*1.35,drift:(Math.random()-.5)*.65,sway:Math.random()*6.28,alpha:.35+Math.random()*.55}));
+   const count=Math.min(72,Math.max(28,Math.round(w*h/16500)));
+   petals=Array.from({length:count},()=>({
+     x:Math.random()*w,y:Math.random()*h,
+     size:4+Math.random()*5,
+     v:.45+Math.random()*.95,
+     drift:(Math.random()-.5)*.8,
+     sway:Math.random()*6.28,
+     rot:Math.random()*Math.PI*2,
+     spin:(Math.random()-.5)*.035,
+     alpha:.5+Math.random()*.45
+   }));
  }
  function draw(t){
    if(!enabled||document.hidden){raf=0;return;}
    const dt=Math.min((t-last)/16.67||1,2);last=t;ctx.clearRect(0,0,w,h);
-   for(const f of flakes){
-     f.sway+=.012*dt;f.x+= (f.drift+Math.sin(f.sway)*.35)*dt;f.y+=f.v*dt;
-     if(f.y>h+5){f.y=-6;f.x=Math.random()*w;} if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5;
-     ctx.beginPath();ctx.fillStyle=`rgba(225,244,255,${f.alpha})`;ctx.shadowColor='rgba(160,220,255,.55)';ctx.shadowBlur=4;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+   for(const p of petals){
+     p.sway+=.018*dt;p.rot+=p.spin*dt;
+     p.x+=(p.drift+Math.sin(p.sway)*.55)*dt;p.y+=p.v*dt;
+     if(p.y>h+15){p.y=-15;p.x=Math.random()*w;}
+     if(p.x>w+15)p.x=-15;if(p.x<-15)p.x=w+15;
+     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+     ctx.globalAlpha=p.alpha;
+     ctx.fillStyle='#ff8fc9';ctx.shadowColor='rgba(255,105,180,.55)';ctx.shadowBlur=7;
+     ctx.beginPath();
+     ctx.moveTo(0,-p.size);
+     ctx.bezierCurveTo(p.size*.85,-p.size*.75,p.size*.9,p.size*.35,0,p.size);
+     ctx.bezierCurveTo(-p.size*.9,p.size*.35,-p.size*.85,-p.size*.75,0,-p.size);
+     ctx.fill();ctx.restore();
    }
    ctx.shadowBlur=0;raf=requestAnimationFrame(draw);
  }
