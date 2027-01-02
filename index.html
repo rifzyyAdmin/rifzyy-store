@@ -1196,3 +1196,52 @@ input,textarea,[contenteditable="true"]{
   #intro::after{width:96vw!important;height:46vw!important}
 }
 </style>
+
+<style id="celynn-intro-extra-motion">
+/* Make the intro feel alive without hiding the logo or the loading progress. */
+#intro{
+  background-size:180% 180%!important;
+  animation:introFade .85s cubic-bezier(.7,0,.2,1) 3.85s forwards,celynnIntroBackdrop 7s ease-in-out .1s infinite alternate!important;
+}
+@keyframes celynnIntroBackdrop{
+  0%{background-position:0% 35%}
+  50%{background-position:100% 65%}
+  100%{background-position:35% 100%}
+}
+/* Add a gentle vertical bob to the existing left-right logo sway. */
+#intro .intro-mark img{
+  animation:celynnLogoSway 3.2s ease-in-out infinite!important;
+}
+@keyframes celynnLogoSway{
+  0%,100%{transform:rotate(-4deg) translate(-2px,0)}
+  25%{transform:rotate(0deg) translate(0,-5px)}
+  50%{transform:rotate(4deg) translate(2px,0)}
+  75%{transform:rotate(0deg) translate(0,4px)}
+}
+/* Brand glow pulses after the letter reveal. */
+#intro .intro-brand-clean{
+  animation:celynnTextReveal .9s cubic-bezier(.16,1,.3,1) .55s both,celynnBrandGlow 2.5s ease-in-out 1.5s infinite!important;
+}
+@keyframes celynnBrandGlow{
+  0%,100%{text-shadow:0 0 8px #fff,0 0 22px #ec4899,0 0 48px #a855f7}
+  50%{text-shadow:0 0 12px #fff,0 0 30px #f472b6,0 0 62px #c084fc}
+}
+#intro .intro-sub{
+  animation:celynnTextReveal .8s ease 1s both,celynnSubGlow 3s ease-in-out 1.8s infinite!important;
+}
+@keyframes celynnSubGlow{
+  0%,100%{text-shadow:0 0 8px #c026d3}
+  50%{text-shadow:0 0 18px #f0abfc,0 0 28px #c026d3}
+}
+/* Moving highlight follows the progress bar as it fills. */
+#intro .intro-loader i{
+  background:linear-gradient(100deg,#9333ea 0%,#f0abfc 35%,#fff 50%,#e879f9 65%,#9333ea 100%)!important;
+  background-size:220% 100%!important;
+  animation:celynnProgressFill 3.65s linear 0s both,celynnLoaderShine 1.2s linear infinite!important;
+}
+@keyframes celynnLoaderShine{from{background-position:100% 0}to{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){
+  #intro{animation:introFade .85s ease 3.85s forwards!important}
+  #intro .intro-mark img,#intro .intro-brand-clean,#intro .intro-sub,#intro .intro-loader i{animation:none!important}
+}
+</style>
