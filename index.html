@@ -1366,3 +1366,53 @@ input,textarea,[contenteditable="true"]{
 #intro .intro-sub{color:#d8c5df!important;text-shadow:0 0 9px #a855f755!important}
 #intro .intro-loading{color:#d7c4e0!important}
 </style>
+
+
+<style id="celynn-intro-final-pink-text">
+/* Final intro wordmark: CELYNN white, XITT vivid neon pink, revealed letter by letter */
+#intro .intro-brand-clean{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:5px!important;
+  opacity:1!important;
+  animation:none!important;
+  visibility:visible!important;
+}
+#intro .intro-brand-clean span{
+  display:inline-block!important;
+  opacity:0!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:none!important;
+  text-shadow:0 0 7px #ffffff88,0 0 16px #ffffff44!important;
+  animation:celynnFinalLetterReveal .95s cubic-bezier(.16,1,.3,1) calc(.35s + var(--i)*.28s) forwards!important;
+  will-change:transform,opacity,filter;
+}
+#intro .intro-brand-clean span.word-gap{
+  width:10px!important;
+  margin:0 3px!important;
+  animation:none!important;
+  opacity:1!important;
+}
+#intro .intro-brand-clean span:nth-last-child(-n+4){
+  color:#ff2695!important;
+  -webkit-text-fill-color:#ff2695!important;
+  background:none!important;
+  text-shadow:0 0 5px #ff4da6,0 0 12px #ff168b,0 0 24px #ff168b,0 0 42px #d90070!important;
+  animation:celynnFinalPinkReveal .95s cubic-bezier(.16,1,.3,1) calc(2.03s + (var(--i) - 6)*.28s) forwards!important;
+}
+@keyframes celynnFinalLetterReveal{
+  0%{opacity:0;transform:translateY(19px) scale(.82);filter:blur(6px)}
+  72%{opacity:1;transform:translateY(-3px) scale(1.06);filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes celynnFinalPinkReveal{
+  0%{opacity:0;transform:translateY(19px) scale(.82);filter:blur(6px)}
+  72%{opacity:1;transform:translateY(-3px) scale(1.08);filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media(max-width:520px){
+  #intro .intro-brand-clean{font-size:clamp(22px,6.5vw,30px)!important;letter-spacing:1px!important}
+}
+</style>
