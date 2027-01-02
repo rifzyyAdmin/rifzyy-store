@@ -959,6 +959,42 @@ input,textarea,[contenteditable="true"]{
 .float::before,.float::after{content:none!important}
 @media(max-width:520px){.float{height:50px!important;padding:0 14px 0 11px!important;right:12px!important;bottom:13px!important;gap:7px!important}.float .float-copy{font-size:9px!important}.float svg{width:27px!important;height:27px!important;flex-basis:27px!important}}
 </style>
+
+<style id="celynn-intro-no-reflection-final">
+/* Logo intro mengikuti proporsi file asli; tanpa sapuan/pantulan di atas gambar. */
+#intro .intro-mark{
+  width:fit-content!important;
+  height:fit-content!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:82vw!important;
+  max-height:42vh!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#intro .intro-mark img{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:82vw!important;
+  max-height:42vh!important;
+  object-fit:contain!important;
+  filter:none!important;
+  transform:none!important;
+}
+#intro .intro-mark::before,
+#intro .intro-mark::after{display:none!important;content:none!important;animation:none!important}
+@media(max-width:520px){
+  #intro .intro-mark{max-width:84vw!important;max-height:38vh!important}
+  #intro .intro-mark img{max-width:84vw!important;max-height:38vh!important}
+}
+</style>
+
 </body></html>
 <style id="celynn-intro-logo-final-fit">
 .intro-mark{width:min(260px,68vw)!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
