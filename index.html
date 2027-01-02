@@ -819,15 +819,21 @@ input,textarea,[contenteditable="true"]{
 </style>
 
 
-<div class="celynn-welcome" id="celynnWelcome" role="dialog" aria-modal="true" aria-labelledby="celynnWelcomeTitle">
- <div class="celynn-welcome-card">
-  <h2 id="celynnWelcomeTitle">WELCOME TO CELYNN XITT</h2>
-  <p>Selamat datang! Temukan produk Free Fire pilihan dan cek promo terbaru di CELYNN XITT.</p>
-  <button type="button" id="celynnWelcomeClose">MULAI JELAJAHI</button>
+<div class="welcome-gate" id="welcomeGate" aria-hidden="true">
+ <div class="welcome-card">
+  <button class="welcome-close" type="button" onclick="dismissWelcome()" aria-label="Tutup">×</button>
+  <div class="welcome-crown">✦</div>
+  <img class="welcome-logo" src="assets/celyn-logo.png" alt="CELYNN XITT">
+  <div class="welcome-brand">CELYNN <span>XITT</span></div>
+  <div class="welcome-kicker">OFFICIAL FREE FIRE COMMUNITY</div>
+  <p>Selamat datang di CELYNN XITT! Gabung ke grup WhatsApp kami untuk mendapatkan informasi, update, dan promo terbaru.</p>
+  <div class="welcome-perks"><span>✦ UPDATE PRODUK</span><span>✦ INFO PROMO</span><span>✦ KOMUNITAS</span></div>
+  <a class="welcome-join" href="https://chat.whatsapp.com/GjHD5mENrn1DpmzRJay9la?s=cl&p=a&iam=2" target="_blank" rel="noopener">GABUNG GRUP WHATSAPP ↗</a>
+  <small>TERIMA KASIH SUDAH MENGUNJUNGI CELYNN XITT</small>
  </div>
 </div>
 <script id="celynn-welcome-notification">
-(()=>{const gate=document.getElementById('celynnWelcome'),close=document.getElementById('celynnWelcomeClose');if(!gate||!close)return;const show=()=>gate.classList.add('show');close.addEventListener('click',()=>gate.classList.remove('show'));gate.addEventListener('click',e=>{if(e.target===gate)gate.classList.remove('show')});const intro=document.getElementById('intro');if(intro){intro.addEventListener('animationend',e=>{if(e.target===intro&&e.animationName==='introFade')show()});setTimeout(()=>{if(getComputedStyle(intro).visibility==='hidden')show()},4200)}else setTimeout(show,700);})();
+(()=>{const gate=document.getElementById('welcomeGate');if(!gate)return;let y=0;window.dismissWelcome=()=>{gate.classList.remove('show');gate.setAttribute('aria-hidden','true');document.body.classList.remove('welcome-scroll-locked');document.body.style.position='';document.body.style.top='';document.body.style.left='';document.body.style.right='';document.body.style.width='';window.scrollTo(0,y);if(window.startrifzyySnow)window.startrifzyySnow();};const show=()=>{y=window.scrollY||window.pageYOffset||0;document.body.classList.add('welcome-scroll-locked');document.body.style.position='fixed';document.body.style.top=(-y)+'px';document.body.style.left='0';document.body.style.right='0';document.body.style.width='100%';gate.classList.add('show');gate.setAttribute('aria-hidden','false');};window.addEventListener('load',()=>{const intro=document.getElementById('intro');const finish=()=>{if(intro)intro.remove();show();};if(intro){intro.addEventListener('click',finish,{once:true});setTimeout(finish,4200);}else show();});})();
 </script>
 </body></html>
 <style id="celynn-intro-logo-final-fit">
