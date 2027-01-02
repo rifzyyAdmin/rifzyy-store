@@ -425,7 +425,7 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 <body>
 <div class="intro" id="intro">
   <div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div>
-  <div class="intro-mark brand-3d"><img src="assets/pegantirifzyyxitt%26rifzyylogo.png" alt="CELYNN XITT"></div>
+  <div class="intro-mark brand-3d"><img src="assets/celyn-logo.png" alt="CELYNN XITT"></div>
   <div class="intro-brand" aria-label="C E L Y N N X I T T"><span>C</span><span>E</span><span>L</span><span>Y</span><span>N</span><span>N</span><span class="word-gap">X</span><span>I</span><span>T</span><span>T</span></div>
   <div class="intro-sub">PREMIUM DIGITAL STORE</div>
   <div class="intro-loader"><i></i></div>
@@ -512,7 +512,7 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 </script>
 <div class="wrap hero" id="home">
 <div><div class="eyebrow"><span class="dot"></span> DIGITAL STORE • CELYNN XITT OFFICIAL</div>
-<h1>YOUR DIGITAL<br><em>PRODUCT HUB.</em><img class="hero-logo brand-3d" src="assets/pegantirifzyyxitt%26rifzyylogo.png" alt="Logo CELYNN XITT"></h1>
+<h1>YOUR DIGITAL<br><em>PRODUCT HUB.</em><img class="hero-logo brand-3d" src="assets/celyn-logo.png" alt="Logo CELYNN XITT"></h1>
 <p>Produk digital Free Fire dengan pilihan paket, harga transparan, dan bantuan order melalui admin resmi CELYNN XITT.</p>
 <div class="hero-actions"><a class="primary" href="#reseller">GABUNG RESELLER ↗</a><a class="secondary" href="https://whatsapp.com/channel/0029VbDnNNbEQIak6jrinu0r" target="_blank">GABUNG CHANNEL</a></div></div>
 <div class="hero-card"><div class="hero-top"><b>CELYNN XITT / DASHBOARD</b><span class="live">● SYSTEM ONLINE</span></div><div class="hero-stat"><span id="productCount">0</span> <small>produk terdaftar</small></div><div style="color:#bba9c9;font-size:12px">Satu tempat untuk kebutuhan digital kamu.</div><div class="mini-grid"><div class="mini"><b>24/7</b><span>Admin support*</span></div><div class="mini"><b>Fast</b><span>Order assistance</span></div><div class="mini"><b>Secure</b><span>Konfirmasi manual</span></div><div class="mini"><b>Update</b><span>Info via channel</span></div></div><p style="font-size:10px;margin-bottom:0"></p></div>
@@ -598,7 +598,7 @@ function details(name){
   if(p.preview){const warm=new Image();warm.src=p.preview;}
   const rows=p.tiers&&p.tiers.length?'<h4 class="detail-section-title">PILIH DURASI & HARGA</h4><div class="tier-grid">'+p.tiers.map(t=>`<button class="tier-card detail-tier" ${p.status!=='Online'?'disabled':''} onclick="orderProduct('${p.name}','${t[0]}','${rifzyyPromoPrice(t[1])}')"><span class="tier-duration">${t[0]}</span><b class="tier-price">Rp ${formatRupiah(rifzyyPromoPrice(t[1]))}</b><span class="tier-cta">${p.status==='Online'?'PILIH PAKET ↗':'MAINTENANCE'}</span></button>`).join('')+'</div>':'<p class="detail-price">Harga: <b>'+rifzyyProductPrice(p)+'</b></p>';
   const featureHtml=p.features&&p.features.length?'<h4 class="detail-section-title">FITUR PRODUK</h4><div class="detail-feature-grid pato-feature-grid theme-'+(p.featureTheme||'default')+'">'+p.features.map(f=>'<div class="detail-feature">'+f+'</div>').join('')+'</div>':(p.name==='LEGEND WIRE'?'<p class="tier-note">Detail fitur belum tersedia.</p>':'');
-  const hero=p.preview?`<div class="detail-brand"><img class="brand-3d" src="assets/pegantirifzyyxitt%26rifzyylogo.png" alt="CELYNN XITT" width="42" height="42" decoding="async"><span>CELYNN XITT</span></div><div class="rifzyy-image-guard"><img class="detail-hero ${p.name==='WOLF CHEAT'?'wolf-detail-hero':''}" src="${p.preview}" alt="Preview fitur ${p.name}" loading="eager" fetchpriority="high" decoding="async" draggable="false" onerror="this.style.display='none'"><span class="rifzyy-image-watermark" aria-hidden="true">CELYNN XITT</span></div>`:'';
+  const hero=p.preview?`<div class="detail-brand"><img class="brand-3d" src="assets/celyn-logo.png" alt="CELYNN XITT" width="42" height="42" decoding="async"><span>CELYNN XITT</span></div><div class="rifzyy-image-guard"><img class="detail-hero ${p.name==='WOLF CHEAT'?'wolf-detail-hero':''}" src="${p.preview}" alt="Preview fitur ${p.name}" loading="eager" fetchpriority="high" decoding="async" draggable="false" onerror="this.style.display='none'"><span class="rifzyy-image-watermark" aria-hidden="true">CELYNN XITT</span></div>`:'';
   show(name,`${hero}<div class="detail-meta"><span class="detail-status ${p.status==='Habis'?'out':'in'}">● ${p.status}</span><span>${p.tag.replaceAll('•',' · ')}</span></div><p>${p.desc}</p>${featureHtml}${rows}<p class="tier-note">${p.status==='Online'?'Pilih paket durasi di atas untuk melanjutkan pesanan melalui WhatsApp.':'Produk sedang habis dan belum dapat dipesan.'}</p>${p.status==='Online'&&!p.tiers?`<a class="primary" href="${WA}?text=${encodeURIComponent('Halo CELYNN XITT! Saya mau order:\n\nProduk: '+name+'\nHarga: '+rifzyyProductPrice(p)+'\nDurasi: Permanent\n\nMohon info cara pembayaran dan proses selanjutnya.')}" target="_blank" rel="noopener">BUY</a>`:''}`)
 }
 function orderProduct(name,duration,price){
