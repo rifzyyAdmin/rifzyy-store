@@ -1019,6 +1019,39 @@ input,textarea,[contenteditable="true"]{
 }
 </style>
 
+
+<style id="celynn-intro-logo-smaller-sway">
+/* Logo dibuat jelas lebih kecil daripada lintasan orbit di belakangnya. */
+#intro .intro-mark{
+  width:92px!important;
+  height:auto!important;
+  max-width:92px!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0 auto!important;
+}
+#intro .intro-mark img{
+  display:block!important;
+  width:92px!important;
+  height:auto!important;
+  max-width:92px!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  transform-origin:50% 55%;
+  animation:celynnLogoSway 3.2s ease-in-out infinite!important;
+}
+@keyframes celynnLogoSway{
+  0%,100%{transform:rotate(-4deg) translateX(-2px)}
+  50%{transform:rotate(4deg) translateX(2px)}
+}
+@media(min-width:521px){
+  #intro .intro-mark,#intro .intro-mark img{width:112px!important;max-width:112px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #intro .intro-mark img{animation:none!important}
+}
+</style>
+
 </body></html>
 <style id="celynn-intro-logo-final-fit">
 .intro-mark{width:min(260px,68vw)!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
