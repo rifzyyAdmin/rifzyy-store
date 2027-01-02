@@ -443,11 +443,13 @@ body{background-color:#090611!important;color:#f8f4ff!important}
       <a class="reseller-top-banner reseller-slide" href="#produk" aria-label="Lihat promo diskon 5%">
         <img class="reseller-top-image" src="assets/banner-diskon-5%25.png" alt="Promo diskon 5% CELYNN XITT">
       </a>
-      
+      <a class="reseller-top-banner reseller-slide" href="#reseller" aria-label="Lihat program reseller">
+        <img class="reseller-top-image" src="assets/banner-reseller.png" alt="Gabung Reseller CELYNN XITT">
+      </a>
     </div>
     <div class="reseller-banner-dots" aria-label="Pilih banner">
-      <button type="button" class="reseller-banner-dot active" aria-label="Banner 1" aria-current="true"></button>
-      
+      <button type="button" class="reseller-banner-dot active" aria-label="Banner diskon" aria-current="true"></button>
+      <button type="button" class="reseller-banner-dot" aria-label="Banner reseller" aria-current="false"></button>
     </div>
   </div>
 </div>
@@ -469,7 +471,7 @@ body{background-color:#090611!important;color:#f8f4ff!important}
   const slides=Array.from(slider.querySelectorAll('.reseller-slide'));
   const dots=Array.from(slider.querySelectorAll('.reseller-banner-dot'));
   if(!track||slides.length<2)return;
-  let current=0,startX=0,deltaX=0,timer=null;
+  let current=0,startX=0,deltaX=0,timer=null,dragging=false;
   function show(index){
     current=(index+slides.length)%slides.length;
     track.style.transform='translate3d(-'+(current*100)+'%,0,0)';
@@ -481,17 +483,29 @@ body{background-color:#090611!important;color:#f8f4ff!important}
   }
   function restart(){
     window.clearInterval(timer);
-    timer=window.setInterval(()=>show(current+1),3000);
+    timer=window.setInterval(()=>show(current+1),5000);
   }
+  function pause(){window.clearInterval(timer);}
   dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart();}));
-  slider.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;deltaX=0;},{passive:true});
+  slider.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;deltaX=0;pause();},{passive:true});
   slider.addEventListener('touchmove',e=>{deltaX=e.changedTouches[0].clientX-startX;},{passive:true});
   slider.addEventListener('touchend',()=>{
-    if(Math.abs(deltaX)>40){show(current+(deltaX<0?1:-1));restart();}
-    deltaX=0;
+    if(Math.abs(deltaX)>40)show(current+(deltaX<0?1:-1));
+    deltaX=0;restart();
   },{passive:true});
-  slider.addEventListener('mouseenter',()=>window.clearInterval(timer));
-  slider.addEventListener('mouseleave',restart);
+  slider.addEventListener('touchcancel',restart,{passive:true});
+  slider.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'){dragging=true;startX=e.clientX;pause();}
+  });
+  slider.addEventListener('pointerup',e=>{
+    if(!dragging)return;
+    deltaX=e.clientX-startX;
+    if(Math.abs(deltaX)>40)show(current+(deltaX<0?1:-1));
+    dragging=false;deltaX=0;restart();
+  });
+  slider.addEventListener('pointercancel',()=>{dragging=false;restart();});
+  slider.addEventListener('mouseenter',pause);
+  slider.addEventListener('mouseleave',()=>{if(!dragging)restart();});
   show(0);
   restart();
 })();
@@ -805,3 +819,9 @@ document.addEventListener('pointercancel',()=>{if(active){reset(active);active=n
 })();
 </script>
 </body></html>
+<style id="celynn-intro-logo-final-fit">
+.intro-mark{width:min(260px,68vw)!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.intro-mark img{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;border-radius:0!important}
+.reseller-banner-slider .reseller-slide{cursor:grab}
+.reseller-banner-slider .reseller-slide:active{cursor:grabbing}
+</style>
