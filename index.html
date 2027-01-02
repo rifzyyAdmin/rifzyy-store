@@ -382,6 +382,45 @@ body{background-color:#090611!important;color:#f8f4ff!important}
   transform:none!important;
 }
 </style>
+
+<style id="rifzyy-glass-reflection-style">
+/* Kilauan pantulan kaca berulang setiap 3 detik pada kartu produk dan banner. */
+.product,.reseller-banner-slider .reseller-slide{
+  position:relative!important;
+  isolation:isolate;
+}
+.product::after,.reseller-banner-slider .reseller-slide::after{
+  content:"";
+  position:absolute;
+  z-index:20;
+  top:-65%;
+  left:-85%;
+  width:48%;
+  height:230%;
+  pointer-events:none;
+  opacity:0;
+  transform:translateX(0) rotate(22deg);
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.025) 24%,
+    rgba(255,255,255,0.22) 46%,
+    rgba(255,255,255,0.48) 50%,
+    rgba(255,255,255,0.16) 54%,
+    rgba(255,255,255,0.02) 76%,
+    transparent 100%);
+  animation:rifzyyGlassReflection 3s ease-in-out infinite;
+}
+@keyframes rifzyyGlassReflection{
+  0%,12%{opacity:0;transform:translateX(0) rotate(22deg)}
+  17%{opacity:.9}
+  43%{opacity:.65;transform:translateX(520%) rotate(22deg)}
+  48%,100%{opacity:0;transform:translateX(520%) rotate(22deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .product::after,.reseller-banner-slider .reseller-slide::after{animation:none!important;display:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="intro" id="intro">
