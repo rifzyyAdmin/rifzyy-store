@@ -1151,3 +1151,48 @@ input,textarea,[contenteditable="true"]{
   #intro .intro-mark img{height:auto!important;}
 }
 </style>
+
+<style id="celynn-intro-progress-and-diamond-motion">
+/* Progress bar starts empty immediately and fills smoothly from 0%. */
+#intro .intro-loader{opacity:1!important;animation:none!important}
+#intro .intro-loader i{
+  display:block!important;
+  width:0!important;
+  height:100%!important;
+  animation:celynnProgressFill 3.65s linear 0s both!important;
+}
+@keyframes celynnProgressFill{from{width:0}to{width:100%}}
+
+/* Replace the large circular intro rings with angled neon diamond frames. */
+#intro::before,
+#intro::after{
+  width:min(76vw,560px)!important;
+  height:min(34vw,250px)!important;
+  max-width:none!important;
+  max-height:none!important;
+  border-radius:18px!important;
+  border:1px solid #e879f977!important;
+  transform:rotate(32deg) scale(.72)!important;
+  box-shadow:0 0 28px #c026d355,inset 0 0 35px #a855f722!important;
+}
+#intro::before{animation:celynnDiamondFrame 4.2s ease-out both!important}
+#intro::after{
+  width:min(88vw,660px)!important;
+  height:min(42vw,310px)!important;
+  border:1px dashed #f0abfc88!important;
+  animation:celynnDiamondFrameReverse 6s ease-in-out infinite!important;
+}
+@keyframes celynnDiamondFrame{
+  0%{opacity:0;transform:rotate(32deg) scale(.48)}
+  55%{opacity:.85}
+  100%{opacity:.42;transform:rotate(32deg) scale(1)}
+}
+@keyframes celynnDiamondFrameReverse{
+  0%,100%{opacity:.28;transform:rotate(-32deg) scale(.94)}
+  50%{opacity:.72;transform:rotate(-26deg) scale(1.04)}
+}
+@media(max-width:520px){
+  #intro::before{width:88vw!important;height:40vw!important}
+  #intro::after{width:96vw!important;height:46vw!important}
+}
+</style>
