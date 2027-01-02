@@ -478,6 +478,30 @@ body{background-color:#090611!important;color:#f8f4ff!important}
 }
 </style>
 
+
+<style id="celynn-intro-logo-size-correction">
+/* Ukuran logo intro: jauh lebih kecil di layar HP. */
+#intro .intro-mark{
+  width:fit-content!important;
+  height:fit-content!important;
+  max-width:none!important;
+  max-height:none!important;
+}
+#intro .intro-mark img{
+  width:min(38vw,170px)!important;
+  height:auto!important;
+  max-width:min(38vw,170px)!important;
+  max-height:none!important;
+  object-fit:contain!important;
+}
+@media(min-width:521px){
+  #intro .intro-mark img{
+    width:min(22vw,210px)!important;
+    max-width:min(22vw,210px)!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="intro" id="intro">
